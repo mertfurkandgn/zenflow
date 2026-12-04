@@ -1,0 +1,16 @@
+import "server-only";
+
+import * as z from "zod";
+
+const envSchema = z.object({
+  DATABASE_URL: z.url(),
+  NODE_ENV: z
+    .enum(["production", "development", "test"])
+    .default("development"),
+});
+const parsedData = envSchema.safeParse(process.env);
+if (!parsedData.success) {
+  console.error(z.prettifyError(parsedData.error));
+  throw new Error(`Invalid environment variables`);
+}
+export const env = parsedData.data;

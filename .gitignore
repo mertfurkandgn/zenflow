@@ -42,3 +42,13 @@ next-env.d.ts
 
 # vitest
 .vitest
+/generated/prisma
+
+
+milestones.md
+
+# AI agent skills
+/.agents/
+/.claude/
+/.windsurf/
+/skills-lock.json

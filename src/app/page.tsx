@@ -1,12 +1,23 @@
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import { ClientGreeting } from "@/components/client-greetings";
 import { Button } from "@/components/ui/button";
-import prisma from "@/lib/prisma";
+import { getQueryClient, trpc } from "@/trpc/server";
+export default function Home() {
+  const queryClient = getQueryClient();
+  void queryClient.query(trpc.getPosts.queryOptions()).catch(noop);
 
-export default async function Home() {
-  const data = await prisma.post.findMany({});
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      {JSON.stringify(data)}
       <Button>ZEN</Button>
+      <ErrorBoundary fallback={<p>Bir hata oluştu.</p>}>
+        <HydrationBoundary state={dehydrate(queryClient)}>
+          <Suspense fallback={<p>Loading...</p>}>
+            <ClientGreeting />
+          </Suspense>
+        </HydrationBoundary>
+      </ErrorBoundary>
     </div>
   );
 }

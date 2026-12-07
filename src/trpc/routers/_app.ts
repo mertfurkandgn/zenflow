@@ -1,11 +1,10 @@
-
-import { baseProcedure, createTRPCRouter } from "../init";
 import prisma from "@/lib/prisma";
+import { baseProcedure, createTRPCRouter } from "../init";
 
 export const appRouter = createTRPCRouter({
-  getPosts : baseProcedure.query(()=>{
+  getPosts: baseProcedure.query(async () => {
     return prisma.post.findMany();
-  })
+  }),
 });
 
 // export type definition of API

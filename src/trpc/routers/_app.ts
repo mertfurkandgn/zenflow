@@ -3,7 +3,7 @@ import { baseProcedure, createTRPCRouter } from "../init";
 
 export const appRouter = createTRPCRouter({
   getPosts: baseProcedure.query(async () => {
-    return prisma.post.findMany();
+    return {"Hello": "selam"}
   }),
 });
 

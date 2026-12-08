@@ -7,6 +7,8 @@ const envSchema = z.object({
   NODE_ENV: z
     .enum(["production", "development", "test"])
     .default("development"),
+    BETTER_AUTH_URL: z.url(),
+    BETTER_AUTH_SECRET: z.string().min(32),
 });
 const parsedData = envSchema.safeParse(process.env);
 if (!parsedData.success) {

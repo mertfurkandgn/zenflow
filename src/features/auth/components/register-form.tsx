@@ -61,14 +61,14 @@ export function RegisterForm() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Kayıt ol</CardTitle>
-        <CardDescription>Hesabını oluştur</CardDescription>
+        <CardTitle>Sign up</CardTitle>
+        <CardDescription>Create your account</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="name">Ad</FieldLabel>
+              <FieldLabel htmlFor="name">Name</FieldLabel>
               <Input id="name" autoComplete="name" {...form.register("name")} />
               <FieldError errors={[form.formState.errors.name]} />
             </Field>
@@ -83,7 +83,7 @@ export function RegisterForm() {
               <FieldError errors={[form.formState.errors.email]} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="password">Şifre</FieldLabel>
+              <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input
                 id="password"
                 type="password"
@@ -93,7 +93,7 @@ export function RegisterForm() {
               <FieldError errors={[form.formState.errors.password]} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="confirmPassword">Şifre tekrar</FieldLabel>
+              <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
               <Input
                 id="confirmPassword"
                 type="password"
@@ -103,7 +103,7 @@ export function RegisterForm() {
               <FieldError errors={[form.formState.errors.confirmPassword]} />
             </Field>
             <Button type="submit" disabled={form.formState.isSubmitting}>
-              Kayıt ol
+              Sign up
             </Button>
           </FieldGroup>
         </form>

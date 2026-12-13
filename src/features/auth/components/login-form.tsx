@@ -1,5 +1,10 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import z from "zod";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,14 +13,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel,FieldError } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { authClient } from "@/lib/auth-client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import z from "zod";
+import { authClient, githubSignIn } from "@/lib/auth-client";
+
 const loginForm = z.object({
   email: z.email(),
   password: z.string().min(1),
@@ -58,8 +64,8 @@ export function LoginForm() {
                 autoComplete="email"
                 {...form.register("email")}
               />
-              
-             <FieldError errors={[form.formState.errors.email]} />
+
+              <FieldError errors={[form.formState.errors.email]} />
             </Field>
             <Field>
               <FieldLabel htmlFor="password">Password</FieldLabel>
@@ -69,9 +75,20 @@ export function LoginForm() {
                 autoComplete="current-password"
                 {...form.register("password")}
               />
-             <FieldError errors={[form.formState.errors.password]} />
+              <FieldError errors={[form.formState.errors.password]} />
             </Field>
-            <Button disabled={form.formState.isSubmitting} type="submit">Log in</Button>
+            <Button disabled={form.formState.isSubmitting} type="submit">
+              Log in
+            </Button>
+            <Button
+              onClick={() => {
+                githubSignIn();
+              }}
+              type="button"
+              variant="outline"
+            >
+              Continue with GitHub
+            </Button>
           </FieldGroup>
         </form>
       </CardContent>

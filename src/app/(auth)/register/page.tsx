@@ -1,8 +1,8 @@
 import { RegisterForm } from "@/features/auth/components/register-form";
+import { requireUnauth } from "@/lib/auth-utils";
 
-export default function Register(){
- 
-    return(
-        <RegisterForm></RegisterForm>
-    )
+export default async function Register() {
+  await requireUnauth();
+
+  return <RegisterForm></RegisterForm>;
 }

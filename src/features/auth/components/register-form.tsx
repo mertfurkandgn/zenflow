@@ -1,6 +1,8 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import z from "zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,15 +20,13 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+
 const registerSchema = z
   .object({
     name: z.string().nonempty(),
     email: z.email(),
     password: z.string().min(8),
     confirmPassword: z.string(),
-
   })
   .refine((data) => data.password === data.confirmPassword, {
     error: "Passwords do not match!",
@@ -36,27 +36,25 @@ const registerSchema = z
 
 export function RegisterForm() {
   const router = useRouter();
-  
+
   const form = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
   async function onSubmit(values: z.infer<typeof registerSchema>) {
-    await authClient.signUp.email({
-      email: values.email,
-      password: values.password,
-      name: values.name, 
-    },{
-      onSuccess:(() => router.push('/')),
-      onError: (ctx) => {
-        toast.error(ctx.error.message);
+    await authClient.signUp.email(
+      {
+        email: values.email,
+        password: values.password,
+        name: values.name,
       },
-    }
-    
-  
-  )
-   
-
+      {
+        onSuccess: () => router.push("/"),
+        onError: (ctx) => {
+          toast.error(ctx.error.message);
+        },
+      },
+    );
   }
   return (
     <Card className="w-full max-w-sm">
@@ -93,7 +91,9 @@ export function RegisterForm() {
               <FieldError errors={[form.formState.errors.password]} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
+              <FieldLabel htmlFor="confirmPassword">
+                Confirm password
+              </FieldLabel>
               <Input
                 id="confirmPassword"
                 type="password"

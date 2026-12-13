@@ -1,9 +1,8 @@
-import prisma from "@/lib/prisma";
-import {  createTRPCRouter, protectedProcedure } from "../init";
+import { createTRPCRouter, protectedProcedure } from "../init";
 
 export const appRouter = createTRPCRouter({
   getPosts: protectedProcedure.query(async () => {
-    return {"Hello": "world"}
+    return { Hello: "world" };
   }),
 });
 

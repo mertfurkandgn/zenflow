@@ -1,5 +1,5 @@
 import { inngest } from "@/inngest/client";
-import { costRequested } from "@/inngest/functions";
+import { executeRequest } from "@/inngest/functions";
 import { createTRPCRouter, protectedProcedure } from "../init";
 
 export const appRouter = createTRPCRouter({
@@ -7,7 +7,7 @@ export const appRouter = createTRPCRouter({
     return { Hello: "world" };
   }),
   taskCreate: protectedProcedure.mutation(async () => {
-    await inngest.send(costRequested.create({ comingPrice: 123 }));
+    await inngest.send(executeRequest.create({ id: "123" }));
 
     return { message: "Event sent" };
   }),

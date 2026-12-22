@@ -14,7 +14,7 @@ export const execute = inngest.createFunction(
       const { text } = await generateText({
         model: deepSeek("deepseek-v4-flash"),
         prompt:
-          "What is the purpose of the life ? Explain that short and clear. ",
+          "What is the purpose of the life ? Explain it short and clear. ",
       });
       return text;
     });

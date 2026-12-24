@@ -15,6 +15,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import LogOut from "@/features/auth/components/logout";
+import BillingButton from "@/features/payment/components/billing-button";
 
 const items = [{ title: "Workflows", href: "/workflows", icon: WorkflowIcon }];
 
@@ -62,6 +63,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        <BillingButton />
         <LogOut />
       </SidebarFooter>
     </Sidebar>

@@ -2,7 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { headers } from "next/headers";
 import { cache } from "react";
-import { auth } from "@/lib/auth";
+import { auth, polarApi } from "@/lib/auth";
 
 export const createTRPCContext = cache(async () => {
   /**
@@ -40,3 +40,20 @@ export const protectedProcedure = baseProcedure.use(async ({ ctx, next }) => {
   }
   return next({ ctx: { ...ctx, session } });
 });
+
+export const premiumProcedure = protectedProcedure.use(
+  async ({ ctx, next }) => {
+    const customer = await polarApi.customers.getStateExternal(
+      ctx.session.user.id,
+    );
+    const activeSubs = customer.active_subscriptions.length > 0;
+    if (!activeSubs) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "Pro subscription required",
+      });
+    }
+
+    return next({ ctx: { ...ctx, activeSubs } });
+  },
+);

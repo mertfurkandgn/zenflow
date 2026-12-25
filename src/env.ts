@@ -12,6 +12,7 @@ const envSchema = z.object({
   GITHUB_CLIENT_ID: z.string().min(1),
   GITHUB_CLIENT_SECRET: z.string().min(1),
   DEEPSEEK_API_KEY: z.string().min(1),
+  POLAR_ACCESS_TOKEN: z.string().min(1),
 });
 const parsedData = envSchema.safeParse(process.env);
 if (!parsedData.success) {

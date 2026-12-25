@@ -1,5 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -105,6 +106,12 @@ export function RegisterForm() {
             <Button type="submit" disabled={form.formState.isSubmitting}>
               Sign up
             </Button>
+            <p className="text-center text-sm text-muted-foreground">
+              Already have an account?{" "}
+              <Link href="/login" className="text-foreground underline">
+                Log in
+              </Link>
+            </p>
           </FieldGroup>
         </form>
       </CardContent>

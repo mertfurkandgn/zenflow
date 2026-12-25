@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -89,6 +90,12 @@ export function LoginForm() {
             >
               Continue with GitHub
             </Button>
+            <p className="text-center text-sm text-muted-foreground">
+              Don&apos;t have an account?{" "}
+              <Link href="/register" className="text-foreground underline">
+                Sign up
+              </Link>
+            </p>
           </FieldGroup>
         </form>
       </CardContent>

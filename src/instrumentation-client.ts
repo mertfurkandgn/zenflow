@@ -9,11 +9,6 @@ Sentry.init({
   integrations: [
     // enables Session Replay
     Sentry.replayIntegration(),
-    // enables the User Feedback Widget
-    Sentry.feedbackIntegration({
-      // Additional integration configuration goes in here
-      colorScheme: "system",
-    }),
   ],
   // Capture replays for 10% of all sessions,
   // plus for 100% of sessions with an error

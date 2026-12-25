@@ -10,7 +10,8 @@
     "format": "biome format --write",
     "test": "vitest",
     "test:run": "vitest run",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "dev:all": "mprocs"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^3.0.102",
@@ -54,6 +55,8 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "inngest-cli": "^1.60.0",
+    "mprocs": "^0.9.6",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

@@ -1,7 +1,9 @@
 import { checkout, polar, portal } from "@polar-sh/better-auth";
 import { createPolar, createPolarCore } from "@polar-sh/sdk/2026-10";
+import * as Sentry from "@sentry/nextjs";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { isAPIError } from "better-auth/api";
 import { env } from "@/env";
 import prisma from "./prisma";
 
@@ -50,4 +52,13 @@ export const auth = betterAuth({
       ],
     }),
   ],
+  onAPIError: {
+    onError: (error) => {
+      if (isAPIError(error) && error.statusCode < 500) {
+        return;
+      }
+      Sentry.captureException(error);
+      console.error(error);
+    },
+  },
 });

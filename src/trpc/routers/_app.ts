@@ -1,3 +1,4 @@
+import { workflowsRouter } from "@/features/workflows/server/router";
 import { inngest } from "@/inngest/client";
 import { executeRequest } from "@/inngest/functions";
 import {
@@ -15,6 +16,7 @@ export const appRouter = createTRPCRouter({
 
     return { message: "Event sent" };
   }),
+  workflows: workflowsRouter,
 });
 
 // export type definition of API

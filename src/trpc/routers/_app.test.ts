@@ -8,6 +8,9 @@ vi.mock("@/lib/auth", () => ({
   auth: { api: { getSession: vi.fn(async () => null) } },
 }));
 
+// These tests never reach the database.
+vi.mock("@/lib/prisma", () => ({ default: {} }));
+
 // headers() only works inside a real Next request, so give it an empty one.
 vi.mock("next/headers", () => ({
   headers: async () => new Headers(),

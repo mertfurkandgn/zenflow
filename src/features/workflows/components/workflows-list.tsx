@@ -1,25 +1,36 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { PlusIcon, WorkflowIcon } from "lucide-react";
+import { PlusIcon, SearchIcon, WorkflowIcon } from "lucide-react";
+import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDebounce } from "@/hooks/use-debounce";
 import { useTRPC } from "@/trpc/client";
 import WorkflowItem from "./workflow-item";
-
 export default function WorkflowsList() {
   const trpc = useTRPC();
   const queryClient = useQueryClient();
-  const { data: workflows = [], isPending } = useQuery(
-    trpc.workflows.getMany.queryOptions(),
+  const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
+  const [search, setSearch] = useQueryState(
+    "search",
+    parseAsString.withDefault(""),
   );
 
+  const debouncedSearch = useDebounce(search);
+
+  const { data, isPending } = useQuery(
+    trpc.workflows.getMany.queryOptions({ page, search: debouncedSearch }),
+  );
+  const workflows = data?.items ?? [];
+  const totalPages = data?.totalPages || 1;
   const createWorkflow = useMutation(
     trpc.workflows.create.mutationOptions({
       onSuccess: (data) => {
         toast.info(data.name + " is created!");
-        queryClient.invalidateQueries(trpc.workflows.getMany.queryOptions());
+        queryClient.invalidateQueries(trpc.workflows.getMany.queryFilter());
       },
       onError: (error) => {
         toast.error(error.message);
@@ -46,6 +57,21 @@ export default function WorkflowsList() {
         </Button>
       </div>
 
+      <div className="relative max-w-sm">
+        <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+
+        <Input
+          value={search}
+          className="pl-8"
+          placeholder="Search workflows"
+          aria-label="Search workflows"
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
+        />
+      </div>
+
       {isPending ? (
         <div className="space-y-2">
           <Skeleton className="h-14 w-full" />
@@ -67,6 +93,30 @@ export default function WorkflowsList() {
           ))}
         </ul>
       )}
+
+      <div className="flex items-center justify-end gap-3">
+        <Button
+          variant="outline"
+          disabled={page <= 1}
+          onClick={() => {
+            setPage(page - 1);
+          }}
+        >
+          Previous
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          Page {page} / {totalPages}
+        </span>
+        <Button
+          variant="outline"
+          disabled={page >= totalPages}
+          onClick={() => {
+            setPage(page + 1);
+          }}
+        >
+          Next
+        </Button>
+      </div>
     </div>
   );
 }

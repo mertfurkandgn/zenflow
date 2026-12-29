@@ -30,7 +30,7 @@ export default function RenameDialog({
   const updateWorkflow = useMutation(
     trpc.workflows.updateName.mutationOptions({
       onSuccess: () => {
-        queryClient.invalidateQueries(trpc.workflows.getMany.queryOptions());
+        queryClient.invalidateQueries(trpc.workflows.getMany.queryFilter());
         toast.success("Workflow name has been changed.");
         onOpenChange(false);
       },

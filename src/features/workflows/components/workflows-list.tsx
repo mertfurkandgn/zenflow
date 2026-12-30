@@ -3,10 +3,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PlusIcon, SearchIcon, WorkflowIcon } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import UpgradeDialog from "@/features/payment/components/upgrade-dialog";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useTRPC } from "@/trpc/client";
 import WorkflowItem from "./workflow-item";
@@ -18,6 +20,7 @@ export default function WorkflowsList() {
     "search",
     parseAsString.withDefault(""),
   );
+  const [pro, setPro] = useState(false);
 
   const debouncedSearch = useDebounce(search);
 
@@ -33,7 +36,11 @@ export default function WorkflowsList() {
         queryClient.invalidateQueries(trpc.workflows.getMany.queryFilter());
       },
       onError: (error) => {
-        toast.error(error.message);
+        if (error.data?.code === "FORBIDDEN") {
+          setPro(true);
+        } else {
+          toast.error(error.message);
+        }
       },
     }),
   );
@@ -78,6 +85,14 @@ export default function WorkflowsList() {
           <Skeleton className="h-14 w-full" />
           <Skeleton className="h-14 w-full" />
         </div>
+      ) : workflows.length === 0 && debouncedSearch ? (
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-12 text-center">
+          <WorkflowIcon className="size-8 text-muted-foreground" />
+          <p className="font-medium">No results found</p>
+          <p className="text-sm text-muted-foreground">
+            Try a different search.
+          </p>
+        </div>
       ) : workflows.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-12 text-center">
           <WorkflowIcon className="size-8 text-muted-foreground" />
@@ -116,6 +131,7 @@ export default function WorkflowsList() {
         >
           Next
         </Button>
+        <UpgradeDialog open={pro} onOpenChange={setPro} />
       </div>
     </div>
   );

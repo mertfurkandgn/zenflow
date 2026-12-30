@@ -1,7 +1,11 @@
 import { TRPCError } from "@trpc/server";
 import z from "zod";
 import prisma from "@/lib/prisma";
-import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
+import {
+  createTRPCRouter,
+  premiumProcedure,
+  protectedProcedure,
+} from "@/trpc/init";
 
 const PAGE_SIZE = 10;
 export const workflowsRouter = createTRPCRouter({
@@ -34,7 +38,7 @@ export const workflowsRouter = createTRPCRouter({
 
       return { items, totalPages };
     }),
-  create: protectedProcedure
+  create: premiumProcedure
     .input(z.object({ name: z.string().min(1) }))
     .mutation(async ({ ctx, input }) => {
       return await prisma.workflow.create({

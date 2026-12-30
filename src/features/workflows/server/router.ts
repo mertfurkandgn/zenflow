@@ -3,17 +3,37 @@ import z from "zod";
 import prisma from "@/lib/prisma";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 
+const PAGE_SIZE = 10;
 export const workflowsRouter = createTRPCRouter({
-  getMany: protectedProcedure.query(async ({ ctx }) => {
-    return await prisma.workflow.findMany({
-      where: {
-        userId: ctx.session.user.id,
-      },
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
-  }),
+  getMany: protectedProcedure
+    .input(
+      z.object({
+        search: z.string().default(""),
+        page: z.number().int().min(1).default(1),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const items = await prisma.workflow.findMany({
+        where: {
+          userId: ctx.session.user.id,
+          name: { contains: input.search, mode: "insensitive" },
+        },
+        skip: (input.page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
+        orderBy: {
+          createdAt: "desc",
+        },
+      });
+      const total = await prisma.workflow.count({
+        where: {
+          userId: ctx.session.user.id,
+          name: { contains: input.search, mode: "insensitive" },
+        },
+      });
+      const totalPages = Math.ceil(total / PAGE_SIZE);
+
+      return { items, totalPages };
+    }),
   create: protectedProcedure
     .input(z.object({ name: z.string().min(1) }))
     .mutation(async ({ ctx, input }) => {

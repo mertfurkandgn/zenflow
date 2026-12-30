@@ -21,7 +21,7 @@ export default function WorkflowItem({ workflow }: WorkflowItemProps) {
     trpc.workflows.remove.mutationOptions({
       onSuccess: () => {
         toast.success("Workflow has been deleted!");
-        queryClient.invalidateQueries(trpc.workflows.getMany.queryOptions());
+        queryClient.invalidateQueries(trpc.workflows.getMany.queryFilter());
       },
       onError: (error) => {
         toast.error(error.message);
